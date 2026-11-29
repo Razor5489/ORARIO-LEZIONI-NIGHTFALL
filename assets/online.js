@@ -156,7 +156,7 @@
       if(!raw)return null;
       const value=JSON.parse(raw);
       if(!value || typeof value!=='object' ||
-         ![1,2].includes(value.year) ||
+         ![1,2,3].includes(value.year) ||
          ![1,2].includes(value.week) ||
          !['tutte',...names].includes(value.house))return null;
       return {year:value.year,week:value.week,house:value.house};
