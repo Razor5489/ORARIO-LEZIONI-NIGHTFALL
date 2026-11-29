@@ -6,13 +6,15 @@ Sito degli orari scolastici di Hogwarts, consultabile dagli studenti su GitHub P
 
 https://razor5489.github.io/ORARIO-LEZIONI-NIGHTFALL/
 
-Il sito mostra i programmi di **1° e 2° anno**, **settimana 1 e 2**, dal lunedì al venerdì, per **Grifondoro, Tassorosso, Corvonero e Serpeverde**. Le lezioni non ancora assegnate sono chiamate **Tempo libero**.
+Il sito mostra i programmi di **1°, 2° e 3° anno**, **settimana 1 e 2** per ciascun anno, dal lunedì al venerdì, per **Grifondoro, Tassorosso, Corvonero e Serpeverde**. Le lezioni non ancora assegnate sono chiamate **Tempo libero**.
 
 I dati pubblici sono letti da `https://nightfall-regolamento-professori.vercel.app/api/orari-public`, che restituisce gli orari dall'archivio Vercel Blob privato. Le modifiche pubblicate sono visibili agli studenti senza effettuare commit a GitHub né attendere nuove distribuzioni GitHub Pages.
 
+Le sei settimane (1-1, 1-2, 2-1, 2-2, 3-1, 3-2) sono state inizializzate con **Tempo libero** in tutte le Case, mantenendo gli orari delle singole fasce. Punti Casa, corpo docenti e registro degli incantesimi restano separati e non sono stati azzerati.
+
 ## Memoria dei filtri nel browser
 
-Il sito ricorda automaticamente l'**anno (1°/2°)**, la **settimana (1/2)** e la **Casa** selezionati dall'utente, anche dopo il refresh o la riapertura del sito nello stesso browser. La preferenza è salvata soltanto in `localStorage` (con `sessionStorage` come ripiego in caso di indisponibilità). Il salvataggio non contiene password, lezioni, dati dei docenti o Punti Casa; questi ultimi continuano a essere letti dal servizio online.
+Il sito ricorda automaticamente l'**anno (1°/2°/3°)**, la **settimana (1/2)** e la **Casa** selezionati dall'utente, anche dopo il refresh o la riapertura del sito nello stesso browser. La preferenza è salvata soltanto in `localStorage` (con `sessionStorage` come ripiego in caso di indisponibilità). Il salvataggio non contiene password, lezioni, dati dei docenti o Punti Casa; questi ultimi continuano a essere letti dal servizio online.
 
 Se il browser non permette la memorizzazione, i filtri continuano a funzionare normalmente, ma tornano alla selezione predefinita al nuovo caricamento.
 
