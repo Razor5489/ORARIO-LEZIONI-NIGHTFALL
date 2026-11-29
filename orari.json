@@ -52,8 +52,8 @@
         "subjects": {
           "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
-          "corvonero": "Erbologia",
-          "serpeverde": "Erbologia"
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -61,10 +61,10 @@
         "start": "21:55",
         "end": "22:10",
         "subjects": {
-          "grifondoro": "Storia della Magia",
-          "tassorosso": "Storia della Magia",
-          "corvonero": "DCAO",
-          "serpeverde": "DCAO"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -72,10 +72,10 @@
         "start": "22:20",
         "end": "22:35",
         "subjects": {
-          "grifondoro": "Erbologia",
-          "tassorosso": "Erbologia",
-          "corvonero": "Storia della Magia",
-          "serpeverde": "Storia della Magia"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -83,8 +83,8 @@
         "start": "22:45",
         "end": "23:00",
         "subjects": {
-          "grifondoro": "DCAO",
-          "tassorosso": "DCAO",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
@@ -94,8 +94,8 @@
         "start": "21:30",
         "end": "21:45",
         "subjects": {
-          "grifondoro": "Storia della Magia",
-          "tassorosso": "Storia della Magia",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
@@ -105,10 +105,10 @@
         "start": "21:55",
         "end": "22:10",
         "subjects": {
-          "grifondoro": "Trasfigurazione",
-          "tassorosso": "Trasfigurazione",
-          "corvonero": "Storia della Magia",
-          "serpeverde": "Storia della Magia"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -116,10 +116,10 @@
         "start": "22:20",
         "end": "22:35",
         "subjects": {
-          "grifondoro": "Incantesimi",
-          "tassorosso": "Incantesimi",
-          "corvonero": "Trasfigurazione",
-          "serpeverde": "Trasfigurazione"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -129,8 +129,8 @@
         "subjects": {
           "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
-          "corvonero": "Incantesimi",
-          "serpeverde": "Incantesimi"
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -138,8 +138,8 @@
         "start": "21:30",
         "end": "21:45",
         "subjects": {
-          "grifondoro": "Erbologia",
-          "tassorosso": "Erbologia",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
@@ -160,10 +160,10 @@
         "start": "22:20",
         "end": "22:35",
         "subjects": {
-          "grifondoro": "Storia della Magia",
-          "tassorosso": "Storia della Magia",
-          "corvonero": "Erbologia",
-          "serpeverde": "Erbologia"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -173,8 +173,8 @@
         "subjects": {
           "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
-          "corvonero": "Storia della Magia",
-          "serpeverde": "Storia della Magia"
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -450,10 +450,10 @@
         "start": "21:30",
         "end": "21:45",
         "subjects": {
-          "grifondoro": "Pozioni",
-          "tassorosso": "Trasfigurazione",
-          "corvonero": "Trasfigurazione",
-          "serpeverde": "DCAO"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -461,10 +461,10 @@
         "start": "21:55",
         "end": "22:10",
         "subjects": {
-          "grifondoro": "Trasfigurazione",
-          "tassorosso": "Pozioni",
-          "corvonero": "DCAO",
-          "serpeverde": "Trasfigurazione"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -472,9 +472,9 @@
         "start": "22:20",
         "end": "22:35",
         "subjects": {
-          "grifondoro": "DCAO",
-          "tassorosso": "DCAO",
-          "corvonero": "Pozioni",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
       },
@@ -486,7 +486,7 @@
           "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
-          "serpeverde": "Pozioni"
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -494,10 +494,10 @@
         "start": "21:30",
         "end": "21:45",
         "subjects": {
-          "grifondoro": "Pozioni",
+          "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
-          "corvonero": "DCAO",
-          "serpeverde": "DCAO"
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -506,9 +506,9 @@
         "end": "22:10",
         "subjects": {
           "grifondoro": "Tempo libero",
-          "tassorosso": "Pozioni",
-          "corvonero": "Erbologia",
-          "serpeverde": "Erbologia"
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -516,9 +516,9 @@
         "start": "22:20",
         "end": "22:35",
         "subjects": {
-          "grifondoro": "DCAO",
-          "tassorosso": "DCAO",
-          "corvonero": "Pozioni",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
       },
@@ -527,10 +527,10 @@
         "start": "22:45",
         "end": "23:00",
         "subjects": {
-          "grifondoro": "Erbologia",
-          "tassorosso": "Erbologia",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
-          "serpeverde": "Pozioni"
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -538,10 +538,10 @@
         "start": "21:30",
         "end": "21:45",
         "subjects": {
-          "grifondoro": "Incantesimi",
-          "tassorosso": "Incantesimi",
-          "corvonero": "Trasfigurazione",
-          "serpeverde": "Trasfigurazione"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -551,8 +551,8 @@
         "subjects": {
           "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
-          "corvonero": "Incantesimi",
-          "serpeverde": "Incantesimi"
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -560,8 +560,8 @@
         "start": "22:20",
         "end": "22:35",
         "subjects": {
-          "grifondoro": "Storia della Magia",
-          "tassorosso": "Storia della Magia",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
@@ -571,10 +571,10 @@
         "start": "22:45",
         "end": "23:00",
         "subjects": {
-          "grifondoro": "Trasfigurazione",
-          "tassorosso": "Trasfigurazione",
-          "corvonero": "Storia della Magia",
-          "serpeverde": "Storia della Magia"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -582,10 +582,10 @@
         "start": "21:30",
         "end": "21:45",
         "subjects": {
-          "grifondoro": "Incantesimi",
-          "tassorosso": "Incantesimi",
-          "corvonero": "Erbologia",
-          "serpeverde": "Erbologia"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -593,10 +593,10 @@
         "start": "21:55",
         "end": "22:10",
         "subjects": {
-          "grifondoro": "Erbologia",
-          "tassorosso": "Erbologia",
-          "corvonero": "Incantesimi",
-          "serpeverde": "Incantesimi"
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -604,8 +604,8 @@
         "start": "22:20",
         "end": "22:35",
         "subjects": {
-          "grifondoro": "Creature",
-          "tassorosso": "Creature",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
@@ -617,8 +617,8 @@
         "subjects": {
           "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
-          "corvonero": "Creature",
-          "serpeverde": "Creature"
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -648,8 +648,8 @@
         "start": "22:20",
         "end": "22:35",
         "subjects": {
-          "grifondoro": "Creature",
-          "tassorosso": "Creature",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
@@ -661,8 +661,8 @@
         "subjects": {
           "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
-          "corvonero": "Creature",
-          "serpeverde": "Creature"
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       }
     ],
@@ -672,10 +672,10 @@
         "start": "21:30",
         "end": "21:45",
         "subjects": {
-          "grifondoro": "DCAO",
+          "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
-          "serpeverde": "Pozioni"
+          "serpeverde": "Tempo libero"
         }
       },
       {
@@ -683,9 +683,9 @@
         "start": "21:55",
         "end": "22:10",
         "subjects": {
-          "grifondoro": "Pozioni",
-          "tassorosso": "DCAO",
-          "corvonero": "Pozioni",
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
       },
@@ -695,8 +695,8 @@
         "end": "22:35",
         "subjects": {
           "grifondoro": "Tempo libero",
-          "tassorosso": "Pozioni",
-          "corvonero": "DCAO",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
           "serpeverde": "Tempo libero"
         }
       },
@@ -705,10 +705,454 @@
         "start": "22:45",
         "end": "23:00",
         "subjects": {
-          "grifondoro": "Pozioni",
+          "grifondoro": "Tempo libero",
           "tassorosso": "Tempo libero",
           "corvonero": "Tempo libero",
-          "serpeverde": "DCAO"
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Martedì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Martedì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Martedì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Martedì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Mercoledì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Mercoledì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Mercoledì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Mercoledì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Giovedì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Giovedì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Giovedì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Giovedì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Venerdì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Venerdì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Venerdì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Venerdì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      }
+    ],
+    "3-1": [
+      {
+        "day": "Lunedì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Lunedì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Lunedì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Lunedì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Martedì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Martedì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Martedì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Martedì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Mercoledì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Mercoledì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Mercoledì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Mercoledì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Giovedì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Giovedì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Giovedì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Giovedì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Venerdì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Venerdì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Venerdì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Venerdì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      }
+    ],
+    "3-2": [
+      {
+        "day": "Lunedì",
+        "start": "21:30",
+        "end": "21:45",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Lunedì",
+        "start": "21:55",
+        "end": "22:10",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Lunedì",
+        "start": "22:20",
+        "end": "22:35",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
+        }
+      },
+      {
+        "day": "Lunedì",
+        "start": "22:45",
+        "end": "23:00",
+        "subjects": {
+          "grifondoro": "Tempo libero",
+          "tassorosso": "Tempo libero",
+          "corvonero": "Tempo libero",
+          "serpeverde": "Tempo libero"
         }
       },
       {
