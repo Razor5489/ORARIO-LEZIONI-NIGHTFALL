@@ -5,7 +5,7 @@
   const API = 'https://nightfall-regolamento-professori.vercel.app/api/orari';
   const DAYS = ['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì'];
   const HOUSES = {grifondoro:'Grifondoro',tassorosso:'Tassorosso',corvonero:'Corvonero',serpeverde:'Serpeverde'};
-  const PERIODS = ['1-1','1-2','2-1','2-2'];
+  const PERIODS = ['1-1','1-2','2-1','2-2','3-1','3-2'];
   const ROLE_NAMES = {primary:'Professore',secondary:'Secondo professore',staff:'Professore staff'};
   const $ = id => document.getElementById(id);
   const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
