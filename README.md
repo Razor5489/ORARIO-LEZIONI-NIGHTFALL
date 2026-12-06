@@ -1,89 +1,61 @@
 # Nightfall RP — Orario delle lezioni
 
-Sito degli orari scolastici di Hogwarts, consultabile dagli studenti su GitHub Pages e modificabile dai professori tramite un pannello protetto da password.
+**Portale temporaneamente chiuso per disposizione della Presidenza.**
 
-## Sito pubblico
+Sito pubblico: https://razor5489.github.io/ORARIO-LEZIONI-NIGHTFALL/
 
-https://razor5489.github.io/ORARIO-LEZIONI-NIGHTFALL/
+Il file `index.html` continua a mostrare l'avviso di chiusura: questa migrazione NON riapre gli orari, il registro né le funzioni di gestione.
 
-Il sito mostra i programmi di **1°, 2° e 3° anno**, **settimana 1 e 2** per ciascun anno, dal lunedì al venerdì, per **Grifondoro, Tassorosso, Corvonero e Serpeverde**. Le lezioni non ancora assegnate sono chiamate **Tempo libero**.
+## Gestione senza Vercel
 
-I dati pubblici sono letti da `https://nightfall-regolamento-professori.vercel.app/api/orari-public`, che restituisce gli orari dall'archivio Vercel Blob privato. Le modifiche pubblicate sono visibili agli studenti senza effettuare commit a GitHub né attendere nuove distribuzioni GitHub Pages.
+Il repository è autonomo rispetto a Vercel per la visualizzazione e il futuro salvataggio dei dati.
 
-Le sei settimane (1-1, 1-2, 2-1, 2-2, 3-1, 3-2) sono state inizializzate con **Tempo libero** in tutte le Case, mantenendo gli orari delle singole fasce. Punti Casa, corpo docenti e registro degli incantesimi restano separati e non sono stati azzerati.
+- `orari.json`: archivio originale aggiornato, **fonte ufficiale su GitHub** per sei settimane, orari delle lezioni, corpo docenti, Punti Casa e incantesimi/lezioni svolte.
+- `assets/online.js`: quando il portale verrà riaperto, leggerà `./orari.json` direttamente da GitHub Pages senza endpoint esterni.
+- `assets/manager.js`: pannello di gestione predisposto per il salvataggio diretto via GitHub REST API, con controllo SHA sulle revisioni e tentativi di unione delle modifiche simultanee.
+- `index.html`: **resta la pagina di chiusura**, senza caricare alcuna funzione amministrativa.
 
-## Memoria dei filtri nel browser
+Non vengono più effettuate richieste dal sito Orari agli endpoint di Vercel. Il backend storico può restare su Vercel come archivio separato e non è più necessario al sito GitHub Pages.
 
-Il sito ricorda automaticamente l'**anno (1°/2°/3°)**, la **settimana (1/2)** e la **Casa** selezionati dall'utente, anche dopo il refresh o la riapertura del sito nello stesso browser. La preferenza è salvata soltanto in `localStorage` (con `sessionStorage` come ripiego in caso di indisponibilità). Il salvataggio non contiene password, lezioni, dati dei docenti o Punti Casa; questi ultimi continuano a essere letti dal servizio online.
+## Recupero dei dati originali
 
-Se il browser non permette la memorizzazione, i filtri continuano a funzionare normalmente, ma tornano alla selezione predefinita al nuovo caricamento.
+Il 6 dicembre 2026 è stato recuperato il file originale dall'archivio privato e copiato **senza eliminare i dati** nel file `orari.json` del ramo `main`.
 
-## Gestisci orari
+Backup separato e immutato:
+https://github.com/Razor5489/ORARIO-LEZIONI-NIGHTFALL/blob/backup-prima-distacco-vercel-2026-12-06/salvataggi/orari-originali-vercel-2026-12-06.json
 
-Clicca sul pulsante **⚙ Gestisci orari** nella pagina pubblica. Sono disponibili due livelli di accesso:
+La copia recuperata contiene:
 
-- **Password professori**: consente di modificare gli orari, le materie e le fasce orarie di tutte le Case e le settimane; non consente di modificare l'elenco del personale scolastico.
-- **Password amministratore**: conserva l'accesso alla gestione completa degli orari, del corpo docenti e delle operazioni massive.
+- Anno 1, 2 e 3, settimana 1 e 2: sei programmi da 20 caselle/orari ciascuno;
+- Corpo docenti, Preside e Vicepreside;
+- Punti Casa delle quattro Case;
+- Registro storico di 26 lezioni svolte;
+- Date e altre impostazioni già presenti nel documento originale.
 
-Dopo le modifiche, clicca **Pubblica online**. Il pannello salva tramite `https://nightfall-regolamento-professori.vercel.app/api/orari` e unisce automaticamente le modifiche degli altri professori.
+Non sono stati azzerati orari, punti, docenti o registrazioni. La chiusura pubblica è rimasta invariata.
 
-### Modifiche contemporanee
+## Accesso alla gestione dopo la futura riapertura
 
-- Ogni salvataggio contiene solo le caselle realmente modificate rispetto alla bozza iniziale.
-- Se due docenti modificano caselle differenti, entrambe le modifiche vengono mantenute, anche con salvataggi simultanei.
-- Il server verifica la versione del file tramite ETag e riprova automaticamente quando un altro salvataggio arriva nello stesso istante; gli ETag `W/` vengono normalizzati per i file grandi.
-- Se due utenti modificano **la stessa casella**, viene mantenuto l'ultimo valore salvato e il pannello segnala la sovrapposizione.
-- Le modifiche al corpo docenti rimangono riservate all'amministratore.
-- **Scarica backup JSON** consente di conservare una copia della bozza.
+Il precedente sistema di **password docenti / password amministratore** dipendeva dal server Vercel e non funziona più nel nuovo pannello indipendente. Non si può riprodurre in sicurezza una password condivisa all'interno di un sito statico pubblico: inserire la password o un token di scrittura nel JavaScript lo renderebbe accessibile a tutti.
 
-Le password e il token di accesso al Blob non sono presenti nel codice pubblico: Vercel li conserva in variabili d'ambiente protette. Non è necessario concedere ai professori accesso a GitHub, Vercel o Google.
+Per pubblicare senza server sarà necessario un token GitHub personale, con accesso al solo repository `Razor5489/ORARIO-LEZIONI-NIGHTFALL`, permesso **Contents: Read and write** e, preferibilmente, scadenza breve.
 
-## Direzione scolastica
+La modifica nel pannello sarà possibile soltanto a persone a cui il proprietario GitHub abbia concesso effettivamente i permessi di scrittura. Non condividere token, soprattutto quelli personali, con i docenti: chi ha accesso GitHub in scrittura può modificare anche direttamente il file e tutte le sue sezioni, inclusi i nomi del corpo docenti.
 
-Nella sezione pubblica **Corpo docenti** sono presentati, in posizione distinta e sopra le materie, i ruoli di **Preside** (Lucian Sharp) e **Vicepreside** (inizialmente non assegnato). Seguono tutti i professori delle materie già presenti.
+Nel pannello, il token viene mantenuto solo in memoria per la durata della sessione, senza essere conservato nel browser o nel codice.
 
-Il nominativo dei due incarichi può essere modificato da **Gestisci orari → Corpo docenti** tramite la password amministratore, senza modificare il resto dell'organigramma. La password dei docenti non permette di cambiare la Direzione. I dati sono memorizzati nello stesso archivio Vercel Blob degli orari e le modifiche contemporanee vengono unite separatamente per ciascun incarico.
+I cambiamenti simultanei vengono uniti usando la differenza rispetto alla bozza iniziale: orari e campi distinti non si sovrascrivono; gli incrementi dei Punti Casa sono additivi. Su conflitti GitHub `409` o `422`, il pannello riprova dopo avere letto la nuova revisione. Ogni salvataggio riuscito genera un commit consultabile e ripristinabile sul repository.
 
-## Punti Casa
-
-Nella **stessa pagina degli orari** gli studenti vedono la classifica aggiornata di **Grifondoro, Tassorosso, Corvonero e Serpeverde**, ciascuna con il proprio stemma fornito dallo staff. Gli stemmi sono pubblicati come risorsa grafica ottimizzata in `assets/stemmi/case-sprite.webp`.
-
-Per assegnare o togliere punti, apri **Gestisci orari → Punti Casa**, inserisci il numero di punti, premi **+ Assegna** oppure **− Sottrai**, quindi **Pubblica online**. La password docenti è sufficiente: non serve accedere a GitHub.
-
-Le variazioni vengono applicate come incrementi/decrementi cumulativi. Se due professori assegnano punti anche alla stessa Casa contemporaneamente, il sistema **somma entrambe le variazioni** invece di sovrascrivere il punteggio dell'altro.
-
-I punteggi iniziali sono `0` per ogni Casa; non viene modificato alcun orario già inserito.
-
-## Promemoria degli incantesimi svolti
-
-Nella stessa pagina degli orari c'è la sezione **Incantesimi svolti**, suddivisa soltanto in **1° anno** e **2° anno**. Le settimane e le Case non sono mostrate e i filtri degli orari non nascondono alcun incantesimo.
-
-Le registrazioni storiche vengono mantenute: gli incantesimi annotati in lezioni diverse o per Case diverse sono riuniti in un elenco senza doppioni. Le lezioni non relative agli incantesimi (es. «Il molliccio») rimangono conservate nell'archivio storico, ma non sono mostrate nella lista degli incantesimi.
-
-I professori aprono **Gestisci orari → Lezioni svolte** e scelgono **Anno scolastico** (1° o 2°) e **Incantesimo svolto**. Poi premono **Segna come svolto → Pubblica online**. Il sistema mantiene il salvataggio collaborativo; le eliminazioni delle registrazioni pregresse restano riservate alla Presidenza.
-
-Per compatibilità con i precedenti salvataggi, l'archivio conserva i codici tecnici delle settimane, ma la pagina e il nuovo modulo non li richiedono né li visualizzano.
-
-## Amministrazione
-
-Il backend si trova nel repository [Regolamento-scolastico](https://github.com/Razor5489/Regolamento-scolastico) ed è distribuito nel progetto Vercel `nightfall-regolamento-professori`. Per gli orari usa queste variabili d'ambiente:
-
-- `ORARI_DOCENTI_PASSWORD`: password dedicata da condividere ai professori
-- `ADMIN_PASSWORD`: password generale amministratore (già usata per il Regolamento scolastico)
-- `BLOB_READ_WRITE_TOKEN`: credenziale del Blob privato `nightfall-orari-dati`, collegato al progetto
-
-Quando un professore non deve più avere accesso, cambia `ORARI_DOCENTI_PASSWORD` su Vercel e ridistribuisci il progetto. La password condivisa non distingue i professori individualmente.
+**Nota:** finché il portale rimane chiuso, il pannello amministrativo non è disponibile al pubblico. Prima della futura riapertura occorrerà verificare il flusso di accesso e pubblicazione con un token autorizzato; non è stato eseguito alcun commit di prova che modifichi i dati degli studenti.
 
 ## Contenuto del repository
 
-- `index.html`: sito pubblico su GitHub Pages
-- `assets/online.js`: visualizzazione orari dal servizio pubblico
-- `assets/manager.js`: pannello e gestione protetta
-- `assets/online.css`: stile dell'amministrazione
-- `orari.json`: copia iniziale di riferimento, non più usata come archivio modificabile
-- `nightfall-orari/`: versione alternativa sotto forma di plugin WordPress
-- `Nightfall-Orari-WordPress.zip`: plugin installabile separatamente
+- `index.html`: pagina statica di chiusura
+- `orari.json`: archivio scolastico completo su GitHub
+- `assets/online.js`: frontend studenti indipendente da Vercel
+- `assets/manager.js`: editor futuro con GitHub REST API, senza backend Vercel
+- `assets/online.css`: grafica del portale
+- `assets/stemmi/case-sprite.webp`: stemmi delle quattro Case
+- `nightfall-orari/` e `Nightfall-Orari-WordPress.zip`: plugin WordPress alternativo (non collegato ai salvataggi del portale)
 
-Il foglio Google [Orario Nightfall](https://docs.google.com/spreadsheets/d/1bAdULktWYNNLEwTDhGuNIwvoLWqDcLDFYwAUSm8NHPc/edit) e il plugin WordPress non sono sincronizzati automaticamente con questo portale.
-
-> Il sito pubblico resta ospitato su GitHub Pages. Solo i dati modificabili vengono conservati in Vercel Blob, per consentire la pubblicazione online con password senza dipendere dai permessi di scrittura del token GitHub.
+Il foglio Google `Orario Nightfall` e la versione WordPress non vengono sincronizzati automaticamente con questo repository.
