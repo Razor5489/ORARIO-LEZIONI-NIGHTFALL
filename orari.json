@@ -1341,38 +1341,38 @@
     },
     "Pozioni": {
       "primary": "Kailen Crimorv",
-      "secondary": "",
+      "secondary": "Seraphina Nightingale",
       "staff": ""
     },
     "Incantesimi": {
-      "primary": "",
-      "secondary": "",
-      "staff": "Kassian Malakor"
+      "primary": "Alex Wrenford",
+      "secondary": "Sigismund Lupercal",
+      "staff": ""
     },
     "Cura delle Creature Magiche": {
-      "primary": "Celeste Firechild",
-      "secondary": "",
+      "primary": "Edera Araminta Valcrest",
+      "secondary": "Percival Graves",
       "staff": ""
     },
     "Erbologia": {
       "primary": "",
       "secondary": "",
-      "staff": ""
+      "staff": "Arcibaldo Sprite"
     },
     "Divinazione": {
-      "primary": "",
+      "primary": "Edgar Graves",
       "secondary": "",
       "staff": ""
     },
     "Trasfigurazione": {
       "primary": "Victor Olms",
-      "secondary": "Arcan Draconis",
-      "staff": "Elias Valemont"
+      "secondary": "Barnaby Lockwood",
+      "staff": ""
     },
     "Storia della Magia": {
       "primary": "Athanasius Quillivant",
       "secondary": "Alaric Whitmore",
-      "staff": "Kenneth Adebayo"
+      "staff": ""
     },
     "Medimagia": {
       "primary": "Dorian Willow",
@@ -1381,5 +1381,309 @@
     }
   },
   "show_teachers": true,
-  "updated_at": ""
+  "updated_at": "2026-11-29T20:34:31.943Z",
+  "points": {
+    "grifondoro": 0,
+    "tassorosso": 0,
+    "corvonero": 0,
+    "serpeverde": 0
+  },
+  "lessons_done": {
+    "be3a922e-43a9-4dd1-ad79-e9ab96bb5ca6": {
+      "date": "2026-11-19",
+      "period": "1-1",
+      "day": "Giovedì",
+      "slot": 3,
+      "houses": [
+        "grifondoro",
+        "tassorosso",
+        "corvonero",
+        "serpeverde"
+      ],
+      "subject": "Incantesimi",
+      "professor": "Alex Wrenford",
+      "topic": "Incantesimo Verdimillius",
+      "notes": "",
+      "start": "22:45",
+      "end": "23:00",
+      "recorded_at": "2026-11-20T19:14:18.149Z"
+    },
+    "9bd28e11-a234-4317-b12d-29667f76c68c": {
+      "date": "2026-11-20",
+      "period": "2-1",
+      "day": "Giovedì",
+      "slot": 1,
+      "houses": [
+        "corvonero",
+        "serpeverde"
+      ],
+      "subject": "Incantesimi",
+      "professor": "Alex Wrenford",
+      "topic": "Incantesimo Accio",
+      "notes": "",
+      "start": "21:55",
+      "end": "22:10",
+      "recorded_at": "2026-11-20T19:15:10.546Z"
+    },
+    "eac27c81-b0ed-42fb-b489-6237f236a88f": {
+      "date": "2026-11-18",
+      "period": "1-1",
+      "day": "Mercoledì",
+      "slot": 2,
+      "houses": [
+        "grifondoro",
+        "tassorosso"
+      ],
+      "subject": "Incantesimi",
+      "professor": "Alaric Whitmore",
+      "topic": "Incantesimo Lumos",
+      "notes": "",
+      "start": "22:20",
+      "end": "22:35",
+      "recorded_at": "2026-11-20T19:17:16.318Z"
+    },
+    "419c4526-0571-441f-97dc-d866f607928d": {
+      "date": "2026-11-20",
+      "period": "2-1",
+      "day": "Mercoledì",
+      "slot": 1,
+      "houses": [
+        "corvonero",
+        "serpeverde"
+      ],
+      "subject": "Incantesimi",
+      "professor": "Alex Wrenford",
+      "topic": "Incantesimo Alohomora e Colloportus",
+      "notes": "",
+      "start": "21:55",
+      "end": "22:10",
+      "recorded_at": "2026-11-20T19:18:08.954Z"
+    },
+    "97668491-5e84-4941-85ec-bea59f3ba180": {
+      "date": "2026-11-16",
+      "period": "2-1",
+      "day": "Lunedì",
+      "slot": 0,
+      "houses": [
+        "serpeverde"
+      ],
+      "subject": "DCAO",
+      "professor": "Stroud Warren",
+      "topic": "Il molliccio",
+      "notes": "Lezione teorica",
+      "start": "21:30",
+      "end": "21:45",
+      "recorded_at": "2026-11-21T04:52:14.463Z"
+    },
+    "e3eeec52-4205-445a-b687-29de146507b4": {
+      "date": "2026-11-16",
+      "period": "2-1",
+      "day": "Lunedì",
+      "slot": 1,
+      "houses": [
+        "corvonero"
+      ],
+      "subject": "DCAO",
+      "professor": "Stroud Warren",
+      "topic": "Il molliccio",
+      "notes": "Lezione teorica",
+      "start": "21:55",
+      "end": "22:10",
+      "recorded_at": "2026-11-21T04:52:40.741Z"
+    },
+    "39f309d8-4366-4fd4-8925-1e3849a8b3d5": {
+      "date": "2026-11-16",
+      "period": "2-1",
+      "day": "Lunedì",
+      "slot": 2,
+      "houses": [
+        "tassorosso"
+      ],
+      "subject": "DCAO",
+      "professor": "Stroud Warren",
+      "topic": "Il molliccio",
+      "notes": "Lezione teorica",
+      "start": "22:20",
+      "end": "22:35",
+      "recorded_at": "2026-11-21T04:53:03.237Z"
+    },
+    "de6ce5c3-5a9a-4362-a121-1ca24d1f66f2": {
+      "date": "2026-11-17",
+      "period": "2-1",
+      "day": "Martedì",
+      "slot": 1,
+      "houses": [
+        "corvonero",
+        "serpeverde"
+      ],
+      "subject": "DCAO",
+      "professor": "Stroud Warren",
+      "topic": "RIDDIKULUS",
+      "notes": "Esercitazione pratica su incanto RIDDIKULUS",
+      "start": "21:55",
+      "end": "22:10",
+      "recorded_at": "2026-11-21T04:54:16.013Z"
+    },
+    "9373347a-69fb-4e1a-b4aa-9aaaa4adeb4b": {
+      "date": "2026-11-22",
+      "period": "1-2",
+      "day": "Lunedì",
+      "slot": 2,
+      "houses": [
+        "grifondoro",
+        "tassorosso",
+        "corvonero",
+        "serpeverde"
+      ],
+      "subject": "Incantesimi",
+      "professor": "Sigismund Lupercal",
+      "topic": "Verdimilius-Levioso-Ferio-Protego-Wingardium Leviosa",
+      "notes": "Recupero Lezioni miste 1°-2°anno",
+      "start": "22:20",
+      "end": "22:35",
+      "recorded_at": "2026-11-22T10:16:38.714Z"
+    },
+    "6c884fba-85ce-4d0e-84de-05b83dcc59b2": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Nox",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:26:54.883Z"
+    },
+    "22139beb-699c-496d-82bf-7d6f7537ea6f": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Aguamenti",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:26:58.851Z"
+    },
+    "5aa49c1d-7123-48de-9ef4-308b72e7d185": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Rictusempra",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:27:31.089Z"
+    },
+    "9dd1974c-70d7-402e-8e46-1b490fb6561d": {
+      "period": "2-1",
+      "subject": "Incantesimi",
+      "topic": "Evanesco",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:28:43.316Z"
+    },
+    "26f61857-c35a-424f-a80e-ccc0aa6cb195": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Periculum",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:28:53.321Z"
+    },
+    "632b0326-b30a-4926-a43d-c5456cb5e94c": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Stufato Vigoroso",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:29:30.584Z"
+    },
+    "df92fb0c-4367-42bf-ae20-bb192747c79a": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Pozione Wiggenweld",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:29:46.256Z"
+    },
+    "3a3f7a59-801b-4e88-afbe-ee20e62e4bb4": {
+      "period": "2-1",
+      "subject": "Incantesimi",
+      "topic": "Pozione Pepata",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:30:09.561Z"
+    },
+    "c9cd3631-67b0-4e37-8913-9127fb49bdae": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Colovaria",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:32:56.102Z"
+    },
+    "07f90f3e-161c-484c-8d7b-a7f97564d69b": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Avis",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:33:01.495Z"
+    },
+    "df48a4a7-7931-4788-97d3-27d87a28a6fd": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Flipendo",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T12:34:41.286Z"
+    },
+    "618951db-47dc-4732-866e-2de847b2c186": {
+      "period": "2-1",
+      "subject": "Incantesimi",
+      "topic": "Gli Snaso",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-22T14:12:19.865Z"
+    },
+    "852b5c05-6377-499e-959d-8ebceb09dd6c": {
+      "period": "1-1",
+      "subject": "Incantesimi",
+      "topic": "Lumos,Wingardium Leviosa,Levioso,verdimilius",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-23T07:41:16.328Z"
+    },
+    "a2e17018-2d9f-4087-8356-22f9ea463ed7": {
+      "period": "2-1",
+      "subject": "Incantesimi",
+      "topic": "Depulso",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-23T20:51:30.066Z"
+    },
+    "8f91b929-7191-49ec-8302-3c24aa261f72": {
+      "period": "2-1",
+      "subject": "Incantesimi",
+      "topic": "Pozione di Bellezza",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-28T14:03:07.357Z"
+    },
+    "f552bc88-2e3e-4c2c-8d65-5bb38e995d8a": {
+      "period": "2-1",
+      "subject": "Incantesimi",
+      "topic": "tarantallegra",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-29T20:34:06.398Z"
+    },
+    "2af1f5a5-51fc-4139-9844-8b7c0813de59": {
+      "period": "2-1",
+      "subject": "Incantesimi",
+      "topic": "colloshoo",
+      "professor": "",
+      "notes": "",
+      "recorded_at": "2026-11-29T20:34:21.411Z"
+    }
+  },
+  "points_updated_at": "2026-11-30T13:32:23.632Z",
+  "leadership": {
+    "preside": "Lucian Sharp",
+    "vicepreside": "Kailen Crimorv"
+  }
 }
+
