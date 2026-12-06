@@ -1,8 +1,176 @@
 (function () {
   'use strict';
   // La password resta in memoria soltanto durante la gestione, senza archiviazione locale.
+
+  const merge = (() => {
+// Calcola solo le modifiche dell'utente rispetto alla sua versione iniziale.
+// I valori non modificati non possono sovrascrivere il lavoro di altri docenti.
+const PERIODS=['1-1','1-2','2-1','2-2','3-1','3-2'];
+const HOUSES=['grifondoro','tassorosso','corvonero','serpeverde'];
+const ROLES=['primary','secondary','staff'];
+const copy=v=>JSON.parse(JSON.stringify(v));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const str=v=>typeof v==='string'?v:'';
+
+function computeChanges(base,edited,role){
+  const changes=[];
+  for(const period of PERIODS){
+    for(let rowIndex=0;rowIndex<20;rowIndex++){
+      const before=base.schedules[period][rowIndex];
+      const after=edited.schedules[period][rowIndex];
+      // Start and end are one logical timeslot: apply the pair atomically
+      // to avoid mixed invalid intervals when two teachers edit both ends.
+      if(before.start!==after.start || before.end!==after.end){
+        changes.push({
+          kind:'time-pair',period,rowIndex,
+          previous:{start:before.start,end:before.end},
+          value:{start:after.start,end:after.end}
+        });
+      }
+      for(const house of HOUSES){
+        if(before.subjects[house]!==after.subjects[house]){
+          changes.push({kind:'lesson',period,rowIndex,house,previous:before.subjects[house],value:after.subjects[house]});
+        }
+      }
+    }
+  }
+  // Punti Casa: increments are additive; concurrent awards are preserved.
+  for(const house of HOUSES){
+    const previous=Number(base.points?.[house] ?? 0);
+    const value=Number(edited.points?.[house] ?? 0);
+    const delta=value-previous;
+    if(delta!==0)changes.push({kind:'house-points',house,delta});
+  }
+  // Ogni lezione svolta ha un ID indipendente. Si uniscono soltanto
+  // i nuovi record o le correzioni, senza copiare vecchi elenchi interi.
+  const prior=base.lessons_done||{};
+  const next=edited.lessons_done||{};
+  for(const id of new Set([...Object.keys(prior),...Object.keys(next)])){
+    const before=prior[id],after=next[id];
+    if(!before && after){
+      changes.push({kind:'log-add',id,value:copy(after)});
+    } else if(before && !after && role==='admin'){
+      changes.push({kind:'log-remove',id,previous:copy(before)});
+    } else if(before && after && !same(before,after) && role==='admin'){
+      changes.push({kind:'log-update',id,previous:copy(before),value:copy(after)});
+    }
+  }
+  if(role==='admin'){
+    for(const office of ['preside','vicepreside']){
+      const previous=str(base.leadership?.[office]);
+      const value=str(edited.leadership?.[office]);
+      if(previous!==value)changes.push({kind:'leadership',office,previous,value});
+    }
+    const names=new Set([...Object.keys(base.teachers),...Object.keys(edited.teachers)]);
+    for(const name of names){
+      const before=base.teachers[name],after=edited.teachers[name];
+      if(!after&&before){changes.push({kind:'teacher-delete',name,previous:copy(before)});continue;}
+      if(after&&!before){changes.push({kind:'teacher-add',name,value:copy(after)});continue;}
+      for(const field of ROLES){
+        const previous=str(before[field]),value=str(after[field]);
+        if(previous!==value)changes.push({kind:'teacher-role',name,field,previous,value});
+      }
+    }
+    if(base.show_teachers!==edited.show_teachers){
+      changes.push({kind:'visibility',previous:base.show_teachers,value:edited.show_teachers});
+    }
+  }
+  return changes;
+}
+function applyChanges(latest,changes){
+  const document=copy(latest);
+  let overwritten=0;
+  let applied=0;
+  for(const change of changes){
+    let previous;
+    let target;
+    switch(change.kind){
+      case 'time-pair':
+        target=document.schedules[change.period][change.rowIndex];
+        previous={start:target.start,end:target.end};
+        if(!same(previous,change.previous)&&!same(previous,change.value))overwritten++;
+        if(!same(previous,change.value)){
+          target.start=change.value.start;
+          target.end=change.value.end;
+          applied++;
+        }
+        break;
+      case 'lesson':
+        target=document.schedules[change.period][change.rowIndex].subjects;
+        previous=target[change.house];
+        if(previous!==change.previous&&previous!==change.value)overwritten++;
+        if(previous!==change.value){target[change.house]=change.value;applied++;}
+        break;
+      case 'leadership':
+        if(!document.leadership)document.leadership={preside:'Lucian Sharp',vicepreside:''};
+        previous=str(document.leadership[change.office]);
+        if(previous!==change.previous&&previous!==change.value)overwritten++;
+        if(previous!==change.value){
+          document.leadership[change.office]=change.value;
+          applied++;
+        }
+        break;
+      case 'teacher-delete':
+        previous=document.teachers[change.name];
+        if(previous && !same(previous,change.previous))overwritten++;
+        if(previous){delete document.teachers[change.name];applied++;}
+        break;
+      case 'teacher-add':
+        previous=document.teachers[change.name];
+        if(previous && !same(previous,change.value))overwritten++;
+        if(!same(previous,change.value)){document.teachers[change.name]=copy(change.value);applied++;}
+        break;
+      case 'teacher-role':
+        if(!document.teachers[change.name])document.teachers[change.name]={primary:'',secondary:'',staff:''};
+        target=document.teachers[change.name];
+        previous=str(target[change.field]);
+        if(previous!==change.previous&&previous!==change.value)overwritten++;
+        if(previous!==change.value){target[change.field]=change.value;applied++;}
+        break;
+      case 'house-points':
+        if(!document.points)document.points=Object.fromEntries(HOUSES.map(h=>[h,0]));
+        previous=Number(document.points[change.house] || 0);
+        if(!Number.isSafeInteger(previous+change.delta))
+          throw new Error('Punteggio Casa fuori intervallo.');
+        document.points[change.house]=previous+change.delta;
+        applied++;
+        break;
+      case 'log-add':
+        if(!document.lessons_done)document.lessons_done={};
+        previous=document.lessons_done[change.id];
+        // Non sovrascrivere una registrazione esistente con lo stesso ID.
+        if(previous && !same(previous,change.value))overwritten++;
+        if(!previous){document.lessons_done[change.id]=copy(change.value);applied++;}
+        break;
+      case 'log-remove':
+        if(!document.lessons_done)document.lessons_done={};
+        previous=document.lessons_done[change.id];
+        if(previous && !same(previous,change.previous))overwritten++;
+        if(previous){delete document.lessons_done[change.id];applied++;}
+        break;
+      case 'log-update':
+        if(!document.lessons_done)document.lessons_done={};
+        previous=document.lessons_done[change.id];
+        if(!same(previous,change.previous) && !same(previous,change.value))overwritten++;
+        if(!same(previous,change.value)){document.lessons_done[change.id]=copy(change.value);applied++;}
+        break;
+      case 'visibility':
+        previous=document.show_teachers;
+        if(previous!==change.previous&&previous!==change.value)overwritten++;
+        if(previous!==change.value){document.show_teachers=change.value;applied++;}
+        break;
+      default:
+        throw new Error('Tipo di modifica non valido.');
+    }
+  }
+  return {document,overwritten,applied};
+}
+return {computeChanges,applyChanges};
+
+  })();
   const REPO = 'Razor5489/ORARIO-LEZIONI-NIGHTFALL';
-  const API = 'https://nightfall-regolamento-professori.vercel.app/api/orari';
+  const API = 'https://api.github.com/repos/' + REPO + '/contents/orari.json';
+  const REPO_API = 'https://api.github.com/repos/' + REPO;
   const DAYS = ['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì'];
   const HOUSES = {grifondoro:'Grifondoro',tassorosso:'Tassorosso',corvonero:'Corvonero',serpeverde:'Serpeverde'};
   const PERIODS = ['1-1','1-2','2-1','2-2','3-1','3-2'];
@@ -35,11 +203,11 @@
     <div class="nf-manager-main">
       <section id="nf-manager-login" class="nf-auth">
         <h3>Accesso alla gestione</h3>
-        <p class="nf-help">Inserisci la <strong>password riservata ai professori</strong> per modificare gli orari. La password di amministrazione resta valida e consente anche di gestire il corpo docenti. Nessuna password è pubblicata nel sito.</p>
-        <label for="nf-admin-password" class="nf-label">Password docenti o amministratore</label>
-        <input type="password" id="nf-admin-password" placeholder="Inserisci la password" autocomplete="current-password" maxlength="256">
+        <p class="nf-help">Inserisci un <strong>token GitHub autorizzato</strong> sul repository degli Orari. Le vecchie password di Vercel non sono più utilizzate. Il token è tenuto soltanto in memoria durante questa sessione, senza essere pubblicato.</p>
+        <label for="nf-admin-password" class="nf-label">Token personale GitHub</label>
+        <input type="password" id="nf-admin-password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" maxlength="600">
         <div class="nf-flex nf-gap"><button type="button" id="nf-login-btn" class="nf-btn primary">Accedi alla gestione</button></div>
-        <p class="nf-help">I professori possono aggiornare materie e fasce orarie, senza accedere alla gestione del corpo docenti. Premi <strong>Pubblica online</strong> per salvare nel registro protetto e aggiornare gli orari visibili agli studenti.</p>
+        <p class="nf-help">Solo gli account GitHub con permessi di <strong>scrittura sul repository</strong> possono pubblicare modifiche. I permessi non dipendono da questa interfaccia: chi possiede un token con accesso in scrittura può modificare anche direttamente il repository. Usa un token limitato a questo progetto, senza condividerlo.</p>
         <p id="nf-login-status" class="nf-status" role="status" aria-live="polite"></p>
       </section>
       <section id="nf-editor" hidden>
@@ -104,28 +272,77 @@
     }
     return btoa(binary);
   }
-  async function github(method='GET', payload) {
-    const response = await fetch(API, {
-      method,
-      cache:'no-store',
-      headers:{
-        'Accept':'application/json',
-        'Authorization':'Bearer ' + encodeBase64(token),
-        ...(payload ? {'Content-Type':'application/json'} : {})
-      },
-      body: payload ? JSON.stringify(payload) : undefined
-    });
-    let result;
-    try { result = await response.json(); } catch { result = {}; }
-    if (!response.ok) {
-      let message = result.error || 'Operazione non riuscita.';
-      if (response.status === 401) message = 'Password di gestione errata.';
-      if (response.status === 503) message = 'Servizio non ancora configurato.';
-      if (response.status === 428) message = 'Questa scheda usa una versione precedente. Esporta la bozza e aggiorna la pagina.';
-      if (response.status === 409 && !result.error) message = 'Impossibile unire le modifiche, riprova.';
-      throw new Error(message);
+  function githubFailure(response){
+    const status=response.status;
+    const message=status===401?"Token GitHub non valido o scaduto.":
+      status===403?"Permessi insufficienti o limite GitHub raggiunto; controlla l'accesso al repository.":
+      status===404?"Repository Orari non accessibile con questo token.":
+      status===409||status===422?"Un'altra persona ha pubblicato modifiche contemporaneamente.":
+      "GitHub non ha accettato la richiesta (HTTP "+status+").";
+    const error=new Error(message);error.status=status;return error;
+  }
+  async function requestGithub(url,method='GET',payload){
+    let response;
+    try{
+      response=await fetch(url,{
+        method,cache:'no-store',
+        headers:{
+          'Accept':'application/vnd.github+json',
+          'X-GitHub-Api-Version':'2022-11-28',
+          'Authorization':'Bearer '+token,
+          ...(payload?{'Content-Type':'application/json'}:{})
+        },
+        body:payload?JSON.stringify(payload):undefined
+      });
+    }catch{throw new Error('Impossibile raggiungere GitHub. Controlla la rete e riprova.');}
+    if(!response.ok)throw githubFailure(response);
+    return response.json();
+  }
+  async function githubRead(){
+    const file=await requestGithub(API+'?ref=main');
+    if(!file||file.type!=='file'||file.encoding!=='base64'||
+       typeof file.content!=='string'||!/^[a-f0-9]{40}$/i.test(file.sha||''))
+      throw new Error('Il file degli Orari su GitHub non è disponibile o non è valido.');
+    let document;
+    try{document=JSON.parse(decodeBase64(file.content));}
+    catch{throw new Error('Il JSON degli Orari non è valido. Nessun dato è stato modificato.');}
+    if(!valid(document))throw new Error('La struttura degli Orari su GitHub non è riconosciuta.');
+    return {document,sha:file.sha,role:'admin'};
+  }
+  async function github(method='GET',payload){
+    if(method==='GET')return githubRead();
+    if(method!=='PUT')throw new Error('Operazione GitHub non autorizzata.');
+    if(!payload||!valid(payload.base)||!valid(payload.document)||
+       !/^[a-f0-9]{40}$/i.test(payload.sha||''))
+      throw new Error('La bozza non è valida. Scarica un backup prima di ricaricare.');
+    const changes=merge.computeChanges(payload.base,payload.document,'admin');
+    if(changes.length>680)throw new Error('Troppe modifiche in una sola pubblicazione.');
+    for(let attempt=0;attempt<5;attempt++){
+      const latest=await githubRead();
+      const next=merge.applyChanges(latest.document,changes);
+      if(!valid(next.document))throw new Error('Il risultato delle modifiche non è valido.');
+      if(!next.applied)return {ok:true,sha:latest.sha,document:latest.document,role:'admin',merged:latest.sha!==payload.sha,overwritten:next.overwritten};
+      const now=new Date().toISOString();
+      next.document.updated_at=now;
+      if(changes.some(change=>change.kind==='house-points'))
+        next.document.points_updated_at=now;
+      const content=JSON.stringify(next.document,null,2)+'\n';
+      if(new TextEncoder().encode(content).length>480000)throw new Error('Registro troppo grande.');
+      try{
+        const result=await requestGithub(API,'PUT',{
+          message:'Aggiorna orari Nightfall: lezioni, docenti, punti e registro',
+          content:encodeBase64(content),sha:latest.sha,branch:'main'
+        });
+        if(!/^[a-f0-9]{40}$/i.test(result.content?.sha||''))
+          throw new Error('GitHub non ha confermato il commit. Verifica prima di riprovare.');
+        return {ok:true,sha:result.content.sha,document:next.document,role:'admin',
+          merged:latest.sha!==payload.sha,overwritten:next.overwritten};
+      }catch(error){
+        if(error.status===409||error.status===422)continue;
+        throw error;
+      }
     }
-    return result;
+    throw new Error('GitHub è stato aggiornato contemporaneamente più volte. La bozza è ancora disponibile.');
   }
   function setEditorState(loaded, newSha, role) {
     if (!valid(loaded)) throw new Error('Il file dati GitHub non ha il formato atteso.');
@@ -150,20 +367,26 @@
     render();
   }
   async function login() {
-    if (busy) return;
-    token = $('nf-admin-password').value;
-    if (!token) { status('Inserisci la password di gestione.',true,false,'nf-login-status');return; }
-    $('nf-admin-password').value = '';
+    if(busy)return;
+    const entered=$('nf-admin-password').value.trim();
+    if(!/^(github_pat_|ghp_|gho_|ghu_|ghs_|ghr_)[A-Za-z0-9_]+$/.test(entered)){
+      status('Incolla un token GitHub autorizzato sul repository Orari.',true,false,'nf-login-status');return;
+    }
+    token=entered;
+    $('nf-admin-password').value='';
     setBusy(true);
-    status('Verifica della password…',false,false,'nf-login-status');
-    try {
-      const remote = await github();
-      setEditorState(remote.document,remote.sha,remote.role);
-      status(accessRole === 'docente' ? 'Accesso docenti riuscito: puoi modificare e pubblicare gli orari.' : 'Accesso amministratore riuscito: gestione completa attiva.',false,true);
-    } catch (error) {
-      token = '';
-      status(error.message,true,false,'nf-login-status');
-    } finally { setBusy(false); }
+    status('Controllo dei permessi GitHub…',false,false,'nf-login-status');
+    try{
+      const info=await requestGithub(REPO_API);
+      if(info.full_name!==REPO||!info.permissions?.push)
+        throw new Error('Il token deve avere permessi Contents: Read and write sul repository ORARIO-LEZIONI-NIGHTFALL.');
+      const remote=await githubRead();
+      setEditorState(remote.document,remote.sha,'admin');
+      status('Accesso GitHub riuscito. I salvataggi andranno direttamente su GitHub.',false,true);
+    }catch(error){
+      token='';
+      status(error.message||'Accesso GitHub non riuscito.',true,false,'nf-login-status');
+    }finally{setBusy(false);}
   }
   function periodLabel(key) {
     const [year,week] = key.split('-');
